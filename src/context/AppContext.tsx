@@ -9,6 +9,7 @@ import type {
   EvaluationRecord,
   InstitutionId,
   ScientificImageRecord,
+  ScientificThematicArea,
   ShowcaseCategory,
   ShowcaseItem,
   StudentSubmission,
@@ -27,6 +28,13 @@ const VALID_INSTITUTIONS: InstitutionId[] = [
   'ull_riull',
   'antonio_padron',
   'otra',
+];
+const VALID_THEMATIC_AREAS: ScientificThematicArea[] = [
+  'arqueologia',
+  'fotografia_historica',
+  'oficios_etnografia',
+  'agua_territorio',
+  'oralidad_arte',
 ];
 
 export interface ToastMessage {
@@ -127,6 +135,15 @@ function sanitizeCustomArchiveItem(raw: unknown, idx: number): ScientificImageRe
         ? item.photographicSource.trim().slice(0, 140)
         : 'Imagen subida localmente por el docente',
     sourceRelation: 'lamina_docente',
+    thematicArea: VALID_THEMATIC_AREAS.includes(item.thematicArea as ScientificThematicArea)
+      ? (item.thematicArea as ScientificThematicArea)
+      : undefined,
+    archivalFund:
+      typeof item.archivalFund === 'string' ? item.archivalFund.trim().slice(0, 140) : '',
+    materialTechnique:
+      typeof item.materialTechnique === 'string'
+        ? item.materialTechnique.trim().slice(0, 160)
+        : '',
     collectionName:
       typeof item.collectionName === 'string' ? item.collectionName.trim().slice(0, 140) : '',
     accessionRef:
@@ -972,6 +989,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             item.photographicSource?.trim().slice(0, 140) ||
             'Imagen subida localmente por el docente',
           sourceRelation: 'lamina_docente',
+          thematicArea: VALID_THEMATIC_AREAS.includes(item.thematicArea as ScientificThematicArea)
+            ? item.thematicArea
+            : undefined,
+          archivalFund: item.archivalFund?.trim().slice(0, 140) || '',
+          materialTechnique: item.materialTechnique?.trim().slice(0, 160) || '',
           collectionName: item.collectionName.trim().slice(0, 140),
           accessionRef: item.accessionRef.trim().slice(0, 80),
           island: item.island.trim().slice(0, 60) || 'Canarias',

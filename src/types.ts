@@ -23,6 +23,13 @@ export type ScientificSourceRelation =
   | 'repositorio_referencia'
   | 'lamina_docente';
 
+export type ScientificThematicArea =
+  | 'arqueologia'
+  | 'fotografia_historica'
+  | 'oficios_etnografia'
+  | 'agua_territorio'
+  | 'oralidad_arte';
+
 export interface ScientificImageRecord {
   id: string;
   figureCode: string;
@@ -31,6 +38,9 @@ export interface ScientificImageRecord {
   institutionName: string;
   photographicSource?: string;
   sourceRelation?: ScientificSourceRelation;
+  thematicArea?: ScientificThematicArea;
+  archivalFund?: string;
+  materialTechnique?: string;
   collectionName: string;
   accessionRef: string;
   island: string;

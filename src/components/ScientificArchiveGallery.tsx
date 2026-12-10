@@ -13,8 +13,13 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ACTIVITIES } from '../data/curriculum';
-import { CANARIAN_INSTITUTIONS, SCIENTIFIC_ARCHIVE_ITEMS } from '../data/scientificArchive';
-import type { ActivityId, InstitutionId } from '../types';
+import {
+  CANARIAN_INSTITUTIONS,
+  SCIENTIFIC_ARCHIVE_ITEMS,
+  SCIENTIFIC_THEMATIC_AREAS,
+  getThematicAreaLabel,
+} from '../data/scientificArchive';
+import type { ActivityId, InstitutionId, ScientificThematicArea } from '../types';
 import { BibliographySection } from './BibliographySection';
 import { ScientificImageFrame, ScientificLightbox } from './ScientificLightbox';
 
@@ -81,6 +86,7 @@ export function ScientificArchiveGallery({
 
   const [activeTab, setActiveTab] = useState<ArchiveSubTab>(initialTab);
   const [institutionFilter, setInstitutionFilter] = useState<InstitutionFilter>('all');
+  const [thematicFilter, setThematicFilter] = useState<ScientificThematicArea | 'all'>('all');
   const [activityFilter, setActivityFilter] = useState<ActivityId | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
@@ -100,6 +106,8 @@ export function ScientificArchiveGallery({
   const [title, setTitle] = useState('');
   const [institutionId, setInstitutionId] = useState<InstitutionId>('fedac');
   const [customInstitutionName, setCustomInstitutionName] = useState('');
+  const [thematicArea, setThematicArea] = useState<ScientificThematicArea>('fotografia_historica');
+  const [materialTechnique, setMaterialTechnique] = useState('');
   const [collectionName, setCollectionName] = useState('');
   const [accessionRef, setAccessionRef] = useState('');
   const [island, setIsland] = useState('Gran Canaria');
@@ -118,6 +126,14 @@ export function ScientificArchiveGallery({
     [customArchiveItems]
   );
 
+  const institutionCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const item of allItems) {
+      counts[item.institutionId] = (counts[item.institutionId] || 0) + 1;
+    }
+    return counts;
+  }, [allItems]);
+
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return allItems.filter((item) => {
@@ -129,14 +145,22 @@ export function ScientificArchiveGallery({
       ) {
         return false;
       }
+      if (thematicFilter !== 'all' && item.thematicArea !== thematicFilter) {
+        return false;
+      }
       if (activityFilter !== 'all' && !item.activityIds.includes(activityFilter)) {
         return false;
       }
       if (q) {
         const haystack = [
+          item.figureCode,
           item.title,
           item.institutionName,
           item.collectionName,
+          item.archivalFund || '',
+          item.materialTechnique || '',
+          item.accessionRef,
+          item.authorCredit,
           item.island,
           item.locality,
           item.dating,
@@ -149,7 +173,7 @@ export function ScientificArchiveGallery({
       }
       return true;
     });
-  }, [allItems, institutionFilter, activityFilter, searchQuery]);
+  }, [allItems, institutionFilter, thematicFilter, activityFilter, searchQuery]);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -198,6 +222,9 @@ export function ScientificArchiveGallery({
       title: title.trim(),
       institutionId,
       institutionName: resolvedInstName,
+      thematicArea,
+      archivalFund: collectionName.trim() || instInfo?.fullName || '',
+      materialTechnique: materialTechnique.trim(),
       collectionName: collectionName.trim() || instInfo?.fullName || '',
       accessionRef: accessionRef.trim(),
       island: island.trim() || 'Canarias',
@@ -218,6 +245,7 @@ export function ScientificArchiveGallery({
     // Limpiar formulario
     setPreviewDataUrl('');
     setTitle('');
+    setMaterialTechnique('');
     setCollectionName('');
     setAccessionRef('');
     setLocality('');
@@ -233,6 +261,7 @@ export function ScientificArchiveGallery({
 
   const resetFilters = () => {
     setInstitutionFilter('all');
+    setThematicFilter('all');
     setActivityFilter('all');
     setSearchQuery('');
   };
@@ -566,6 +595,45 @@ export function ScientificArchiveGallery({
 
                 <div>
                   <label
+                    htmlFor={`${baseId}-thematic`}
+                    className="block text-xs font-medium text-[#57534E] mb-1"
+                  >
+                    Área temática
+                  </label>
+                  <select
+                    id={`${baseId}-thematic`}
+                    value={thematicArea}
+                    onChange={(e) => setThematicArea(e.target.value as ScientificThematicArea)}
+                    className="w-full rounded-lg border border-[#E2D9C8] bg-[#FAF7F2]/60 px-3 py-2 text-sm"
+                  >
+                    {SCIENTIFIC_THEMATIC_AREAS.map((area) => (
+                      <option key={area.id} value={area.id}>
+                        {area.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor={`${baseId}-material`}
+                    className="block text-xs font-medium text-[#57534E] mb-1"
+                  >
+                    Material / Técnica o Soporte
+                  </label>
+                  <input
+                    id={`${baseId}-material`}
+                    type="text"
+                    maxLength={160}
+                    value={materialTechnique}
+                    onChange={(e) => setMaterialTechnique(e.target.value)}
+                    placeholder="Ej.: Terracota bruñida · Placa fotográfica c. 1920"
+                    className="w-full rounded-lg border border-[#E2D9C8] bg-[#FAF7F2]/60 px-3 py-2 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label
                     htmlFor={`${baseId}-url`}
                     className="block text-xs font-medium text-[#57534E] mb-1"
                   >
@@ -673,46 +741,65 @@ export function ScientificArchiveGallery({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {CANARIAN_INSTITUTIONS.map((inst) => (
-            <div
-              key={inst.id}
-              className="bg-white border border-[#E2D9C8] rounded-lg p-3.5 flex flex-col justify-between space-y-2"
-            >
-              <div className="space-y-1">
-                <p className="text-xs font-semibold text-[#1C1917] flex items-center gap-1.5">
-                  <Landmark className="w-3.5 h-3.5 text-[#9A4426] shrink-0" />
-                  <span className="truncate">{inst.shortName}</span>
-                </p>
-                <p className="text-[11px] text-[#57534E] leading-snug">{inst.focus}</p>
-              </div>
-              <div className="pt-1.5 border-t border-[#E2D9C8]/70 flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
-                <a
-                  href={inst.portalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#144E6B] hover:underline"
-                >
-                  {inst.portalLabel}
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-                {inst.secondaryPortalUrl && inst.secondaryPortalLabel && (
+          {CANARIAN_INSTITUTIONS.map((inst) => {
+            const count = institutionCounts[inst.id] || 0;
+            const isSelected = institutionFilter === inst.id;
+            return (
+              <div
+                key={inst.id}
+                className={`bg-white border rounded-lg p-3.5 flex flex-col justify-between space-y-2 transition-colors ${
+                  isSelected ? 'border-[#144E6B]' : 'border-[#E2D9C8]'
+                }`}
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-semibold text-[#1C1917] flex items-center gap-1.5 min-w-0">
+                      <Landmark className="w-3.5 h-3.5 text-[#9A4426] shrink-0" />
+                      <span className="truncate">{inst.shortName}</span>
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setInstitutionFilter((prev) => (prev === inst.id ? 'all' : inst.id))
+                      }
+                      className={`text-[11px] font-mono shrink-0 cursor-pointer hover:underline ${
+                        isSelected ? 'text-[#144E6B] font-semibold' : 'text-[#57534E]'
+                      }`}
+                    >
+                      {count} {count === 1 ? 'ficha' : 'fichas'}
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-[#57534E] leading-snug">{inst.focus}</p>
+                </div>
+                <div className="pt-1.5 border-t border-[#E2D9C8]/70 flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
                   <a
-                    href={inst.secondaryPortalUrl}
+                    href={inst.portalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-medium text-[#144E6B] hover:underline"
                   >
-                    {inst.secondaryPortalLabel}
+                    {inst.portalLabel}
                     <ExternalLink className="w-3 h-3" />
                   </a>
-                )}
+                  {inst.secondaryPortalUrl && inst.secondaryPortalLabel && (
+                    <a
+                      href={inst.secondaryPortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-[#144E6B] hover:underline"
+                    >
+                      {inst.secondaryPortalLabel}
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
-      {/* Barra de filtros por institución, taller y búsqueda */}
+      {/* Barra de filtros por institución, área temática, taller y búsqueda */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2ECE2] rounded-lg">
@@ -738,7 +825,7 @@ export function ScientificArchiveGallery({
                     : 'text-[#57534E] hover:text-[#1C1917]'
                 }`}
               >
-                {inst.shortName}
+                {inst.shortName} ({institutionCounts[inst.id] || 0})
               </button>
             ))}
             {customArchiveItems.length > 0 && (
@@ -757,8 +844,39 @@ export function ScientificArchiveGallery({
           </div>
         </div>
 
+        {/* Filtro por área temática */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] font-mono text-[#57534E] mr-1">Temática:</span>
+          <button
+            type="button"
+            onClick={() => setThematicFilter('all')}
+            className={`px-2.5 py-1 text-xs rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+              thematicFilter === 'all'
+                ? 'bg-[#9A4426] text-white border-[#9A4426]'
+                : 'bg-white text-[#57534E] border-[#E2D9C8] hover:border-[#9A4426]'
+            }`}
+          >
+            Todas las áreas
+          </button>
+          {SCIENTIFIC_THEMATIC_AREAS.map((area) => (
+            <button
+              key={area.id}
+              type="button"
+              onClick={() => setThematicFilter(area.id)}
+              className={`px-2.5 py-1 text-xs rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                thematicFilter === area.id
+                  ? 'bg-[#9A4426] text-white border-[#9A4426]'
+                  : 'bg-white text-[#57534E] border-[#E2D9C8] hover:border-[#9A4426]'
+              }`}
+            >
+              {area.shortLabel}
+            </button>
+          ))}
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-mono text-[#57534E] mr-1">Taller:</span>
             <button
               type="button"
               onClick={() => setActivityFilter('all')}
@@ -768,7 +886,7 @@ export function ScientificArchiveGallery({
                   : 'bg-white text-[#57534E] border-[#E2D9C8] hover:border-[#144E6B]'
               }`}
             >
-              Todos los talleres
+              Todos
             </button>
             {ACTIVITIES.map((act) => (
               <button
@@ -786,7 +904,7 @@ export function ScientificArchiveGallery({
             ))}
           </div>
 
-          <div className="relative w-full sm:w-72">
+          <div className="relative w-full sm:w-80">
             <Search className="w-3.5 h-3.5 text-[#57534E] absolute left-3 top-1/2 -translate-y-1/2" />
             <label htmlFor={`${baseId}-search`} className="sr-only">
               Buscar en la Fototeca Insular
@@ -796,7 +914,7 @@ export function ScientificArchiveGallery({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar pieza, isla o institución..."
+              placeholder="Buscar pieza, fondo, autor, isla o técnica..."
               className="w-full rounded-lg border border-[#E2D9C8] bg-white pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-[#144E6B]"
             />
           </div>
@@ -858,6 +976,9 @@ export function ScientificArchiveGallery({
                           : item.sourceRelation === 'repositorio_referencia'
                           ? 'Repositorio de referencia'
                           : 'Lámina docente'}
+                      </p>
+                      <p className="text-[11px] text-[#3D5A45] font-medium">
+                        {getThematicAreaLabel(item.thematicArea)}
                       </p>
                       <p className="text-xs text-[#57534E] leading-relaxed line-clamp-3">
                         {item.scientificContext || item.studentCaption}

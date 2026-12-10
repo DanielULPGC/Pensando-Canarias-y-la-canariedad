@@ -191,7 +191,7 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
       'Torriani, L. (1978). Descripción e historia del reino de las Islas Canarias, antes Afortunadas, con el parecer de sus fortificaciones (A. Cioranescu, Ed. y Trad.; obra original escrita ca. 1590). Goya Ediciones.',
     url: 'https://mdc.ulpgc.es/',
     urlLabel: 'Memoria Digital de Canarias (ULPGC)',
-    usedInWorkshops: ['Taller 1', 'Fototeca (FIG. 06)'],
+    usedInWorkshops: ['Taller 3', 'Fototeca (FIG. 10)'],
     didacticNote:
       'Fuente etnohistórica clásica sobre paisajes, arquitectura y sociedad de las islas en el tránsito al siglo XVI.',
     studentFriendlyTitle: 'El libro ilustrado de Leonardo Torriani (1590)',
@@ -207,12 +207,12 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
       'La isla de los Guanartemes: Territorio, sociedad y poder en la Gran Canaria indígena (siglos XIV–XV)',
     apaCitation:
       'Onrubia Pintado, J. (2003). La isla de los Guanartemes: Territorio, sociedad y poder en la Gran Canaria indígena (siglos XIV–XV). Cabildo de Gran Canaria.',
-    usedInWorkshops: ['Taller 1', 'Taller 4', 'Fototeca (FIG. 01, 02, 03)'],
+    usedInWorkshops: ['Taller 1', 'Taller 4', 'Fototeca (FIG. 01, 03, 04, 05, 17)'],
     didacticNote:
-      'Referencia arqueológica clave para distinguir con rigor los términos aborígenes por isla y explicar poblados como la Cueva Pintada de Gáldar.',
+      'Referencia arqueológica clave para distinguir con rigor los términos aborígenes por isla y explicar poblados como la Cueva Pintada de Gáldar y el Cenobio de Valerón.',
     studentFriendlyTitle: 'Cómo vivían los antiguos canarios en poblados como Gáldar',
     studentFriendlySummary:
-      'Investigaciones arqueológicas que explican cómo construían sus casas, cultivaban cereales y pintaban motivos geométricos en la Cueva Pintada.',
+      'Investigaciones arqueológicas que explican cómo construían sus casas, guardaban grano en graneros colectivos y pintaban motivos geométricos en la Cueva Pintada.',
   },
   {
     id: 'bib-velasco-alberto-2005',
@@ -220,10 +220,10 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
     authors: 'Velasco Vázquez, J., & Alberto Barroso, V.',
     year: '2005',
     title:
-      'Don donde habitan los muertos: Bioarqueología y prácticas funerarias de los antiguos canarios',
+      'Donde habitan los muertos: Bioarqueología y prácticas funerarias de los antiguos canarios',
     apaCitation:
       'Velasco Vázquez, J., & Alberto Barroso, V. (2005). Donde habitan los muertos: Bioarqueología y prácticas funerarias de los antiguos canarios. En J. Velasco Vázquez (Coord.), Arqueología de Gran Canaria. Cabildo de Gran Canaria / El Museo Canario.',
-    usedInWorkshops: ['Taller 1', 'Taller 4', 'Fototeca (FIG. 02, 04, 09)'],
+    usedInWorkshops: ['Taller 1', 'Taller 4', 'Fototeca (FIG. 02, 15, 16, 18)'],
     didacticNote:
       'Aporta contexto bioarqueológico y antropológico sobre las colecciones aborígenes custodiadas en El Museo Canario y el MUNA.',
   },
@@ -236,7 +236,7 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
       'La conquista de Gran Canaria (1478–1483) y el archipiélago en la encrucijada atlántica',
     apaCitation:
       'Lobo Cabrera, M. (2012). La conquista de Gran Canaria (1478–1483). Ediciones del Cabildo de Gran Canaria.',
-    usedInWorkshops: ['Taller 3', 'Fototeca (FIG. 07, 08)'],
+    usedInWorkshops: ['Taller 3', 'Fototeca (FIG. 10, 19, 21)'],
     didacticNote:
       'Contextualiza el papel histórico de Canarias como puerto tricontinental entre Europa, África y América.',
   },
@@ -248,7 +248,7 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
     title: 'La emigración canaria a América',
     apaCitation:
       'Hernández González, M. (2007). La emigración canaria a América. Centro de la Cultura Popular Canaria.',
-    usedInWorkshops: ['Taller 3', 'Fototeca (FIG. 07, 08)'],
+    usedInWorkshops: ['Taller 2', 'Taller 3', 'Fototeca (FIG. 19, 20, 21)'],
     didacticNote:
       'Sustenta el enfoque de «islas de ida y vuelta» trabajado en el mapa de trayectorias familiares del Taller 3.',
     studentFriendlyTitle: 'Viajes de ida y vuelta entre Canarias, América, África y Europa',
@@ -268,7 +268,7 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
       'Trapero, M. (1996). El libro de la décima: La poesía improvisada en el mundo hispánico. Universidad de Las Palmas de Gran Canaria / Cabildo Insular de Gran Canaria.',
     url: 'https://mdc.ulpgc.es/',
     urlLabel: 'Consultar fondo en mdC (ULPGC)',
-    usedInWorkshops: ['Taller 5', 'Taller 6', 'Fototeca (FIG. 11, 12)'],
+    usedInWorkshops: ['Taller 5', 'Taller 6', 'Fototeca (FIG. 11, 22, 26)'],
     didacticNote:
       'Referencia filológica sobre la décima, la copla popular, el punto cubano y la poesía oral improvisada en Canarias.',
     studentFriendlyTitle: 'Cómo nacen los cantares, las coplas y las décimas canarias',
@@ -281,17 +281,35 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
     authors: 'FEDAC — Cabildo de Gran Canaria',
     year: 's. f.',
     title:
-      'Carta Etnográfica de Gran Canaria y Archivo de Fotografía Histórica de Canarias',
+      'Carta Etnográfica de Gran Canaria: Oficios artesanales, sistemas hidráulicos y arquitectura popular',
     apaCitation:
-      'Fundación para la Etnografía y el Desarrollo de la Artesanía Canaria (FEDAC). (s. f.). Carta Etnográfica de Gran Canaria y Archivo de Fotografía Histórica de Canarias. Cabildo de Gran Canaria.',
+      'Fundación para la Etnografía y el Desarrollo de la Artesanía Canaria (FEDAC). (s. f.). Carta Etnográfica de Gran Canaria. Cabildo de Gran Canaria.',
     url: 'https://cartaetnograficagc.org/',
     urlLabel: 'Carta Etnográfica FEDAC',
-    usedInWorkshops: ['Taller 2', 'Taller 4', 'Taller 5', 'Fototeca (FIG. 05, 10, 11)'],
+    usedInWorkshops: ['Taller 1', 'Taller 3', 'Taller 4', 'Fototeca (FIG. 07, 23, 24, 25)'],
     didacticNote:
-      'Inventario etnográfico oficial sobre oficios tradicionales (cestería de pírgano y caña, alfarería a urdido, agricultura de medianías) y memoria visual insular.',
-    studentFriendlyTitle: 'Archivo de Fotos Antiguas y Oficios Tradicionales (FEDAC)',
+      'Inventario etnográfico oficial sobre alfarería a urdido, cestería de caña y palma, molinos de agua y viento, acequias y cultura del gofio en Gran Canaria.',
+    studentFriendlyTitle: 'Carta Etnográfica de Gran Canaria (FEDAC)',
     studentFriendlySummary:
-      'Guarda miles de fotografías antiguas y fichas de oficios como la cestería, los aljibes, los molinos y el trabajo en el campo.',
+      'Mapa e inventario de oficios tradicionales, molinos de agua y viento, alfarería, cestería y construcciones antiguas de nuestra isla.',
+  },
+  {
+    id: 'bib-fedac-fotos',
+    category: 'museos_repositorios',
+    authors: 'FEDAC — Archivo de Fotografía Histórica de Canarias',
+    year: 's. f.',
+    title:
+      'Archivo de Fotografía Histórica de Canarias (fondos fotográficos siglos XIX–XX)',
+    apaCitation:
+      'Fundación para la Etnografía y el Desarrollo de la Artesanía Canaria (FEDAC). (s. f.). Archivo de Fotografía Histórica de Canarias. Cabildo de Gran Canaria.',
+    url: 'https://www.fotosantiguascanarias.info/',
+    urlLabel: 'Archivo Fotográfico FEDAC',
+    usedInWorkshops: ['Taller 2', 'Taller 3', 'Taller 5', 'Fototeca (FIG. 08, 09, 20, 21, 22, 26)'],
+    didacticNote:
+      'Principal repositorio público de memoria visual histórica de Canarias (fotógrafos como Luis Ojeda Pérez, Raimundo Pou o José Antonio Pérez Cruz), ideal para trabajar el contraste «ayer y hoy».',
+    studentFriendlyTitle: 'Archivo de Fotos Antiguas de Canarias (FEDAC)',
+    studentFriendlySummary:
+      'Guarda miles de fotografías antiguas de pueblos, puertos, campos y fiestas de hace más de cien años para descubrir cómo vivían nuestros antepasados.',
   },
   {
     id: 'bib-bramwell-2001',
@@ -301,7 +319,7 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
     title: 'Flores silvestres de las Islas Canarias',
     apaCitation:
       'Bramwell, D., & Bramwell, Z. (2001). Flores silvestres de las Islas Canarias (4.ª ed.). Editorial Rueda.',
-    usedInWorkshops: ['Taller 1', 'Taller 6', 'Fototeca (FIG. 14)'],
+    usedInWorkshops: ['Taller 3', 'Taller 6', 'Fototeca (FIG. 12)'],
     didacticNote:
       'Obra de referencia en botánica macaronésica para identificar especies endémicas y singulares (drago, cardón, tabaiba, palmera canaria, pino canario).',
     studentFriendlyTitle: 'Guía de las plantas y árboles propios de Canarias',
@@ -316,17 +334,24 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
     authors: 'El Museo Canario',
     year: 's. f.',
     title:
-      'Colecciones arqueológicas, hemeroteca y archivo documental de El Museo Canario (Las Palmas de Gran Canaria)',
+      'Colección Permanente «Miradas a los antiguos canarios», Hemeroteca y Centro de Documentación',
     apaCitation:
-      'El Museo Canario. (s. f.). Colecciones permanentes, archivo documental y biblioteca especializada en arqueología e historia de Canarias. Sociedad Científica El Museo Canario.',
+      'El Museo Canario. (s. f.). Colecciones permanentes de arqueología, archivo documental y biblioteca especializada en historia de Canarias. Sociedad Científica El Museo Canario.',
     url: 'https://www.elmuseocanario.com/',
     urlLabel: 'Web oficial de El Museo Canario',
-    usedInWorkshops: ['Taller 1', 'Taller 4', 'Fototeca (FIG. 01, 02, 09)'],
+    usedInWorkshops: [
+      'Taller 1',
+      'Taller 2',
+      'Taller 3',
+      'Taller 4',
+      'Taller 6',
+      'Fototeca (FIG. 01, 02, 15, 16, 17, 18, 19)',
+    ],
     didacticNote:
-      'Institución científica fundada en 1879; custodia pintaderas, ídolos antropomorfos, cerámica aborigen y documentación histórica de Gran Canaria.',
+      'Institución científica fundada en 1879 en Vegueta; custodia pintaderas, ídolos antropomorfos (como el Ídolo de Tara y el Inv. 2880), cerámica aborigen y documentación histórica de Gran Canaria.',
     studentFriendlyTitle: 'El Museo Canario (Las Palmas de Gran Canaria)',
     studentFriendlySummary:
-      'Un museo con más de 140 años donde se conservan vasijas, pintaderas, figuras de barro y libros antiguos sobre los primeros habitantes de Gran Canaria.',
+      'Un museo con más de 140 años en Vegueta donde se conservan vasijas, pintaderas, figuras de barro como el Ídolo de Tara y mapas antiguos sobre la historia de Gran Canaria.',
   },
   {
     id: 'bib-cueva-pintada',
@@ -339,7 +364,7 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
       'Cabildo de Gran Canaria. (s. f.). Museo y Parque Arqueológico Cueva Pintada de Gáldar. Consejería de Cultura del Cabildo de Gran Canaria.',
     url: 'https://cuevapintada.grancanaria.com/',
     urlLabel: 'Portal de Cueva Pintada',
-    usedInWorkshops: ['Taller 1', 'Fototeca (FIG. 03)'],
+    usedInWorkshops: ['Taller 1', 'Taller 3', 'Taller 4', 'Fototeca (FIG. 03, 04, 05)'],
     didacticNote:
       'Yacimiento arqueológico emblemático para comprender el hábitat doméstico aborigen y las manifestaciones rupestres geométricas.',
     studentFriendlyTitle: 'Cueva Pintada de Gáldar',
@@ -357,7 +382,7 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
       'Organismo Autónomo de Museos y Centros del Cabildo de Tenerife. (s. f.). Museo de Naturaleza y Arqueología (MUNA). Museos de Tenerife.',
     url: 'https://www.museosdetenerife.org/',
     urlLabel: 'Portal Museos de Tenerife',
-    usedInWorkshops: ['Taller 1', 'Taller 4', 'Fototeca (FIG. 04, 14)'],
+    usedInWorkshops: ['Taller 1', 'Taller 3', 'Fototeca (FIG. 06)'],
     didacticNote:
       'Museo de referencia en arqueología guanche (Tenerife), vulcanología y biodiversidad del archipiélago.',
     studentFriendlyTitle: 'MUNA · Museo de Naturaleza y Arqueología (Tenerife)',
@@ -375,7 +400,7 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
       'Cabildo de Gran Canaria. (s. f.). Casa-Museo Antonio Padrón · Centro de Arte Indigenista. Red de Museos Insulares de Gran Canaria.',
     url: 'https://antoniopadron.grancanaria.com/',
     urlLabel: 'Portal Casa-Museo Antonio Padrón',
-    usedInWorkshops: ['Taller 6', 'Exposición final', 'Fototeca (FIG. 13)'],
+    usedInWorkshops: ['Taller 6', 'Exposición final', 'Fototeca (FIG. 14)'],
     didacticNote:
       'Espacio artístico de referencia para el Taller 6 y la exposición escolar de siluetas de identidad canaria.',
     studentFriendlyTitle: 'Casa-Museo Antonio Padrón (Gáldar)',
@@ -392,7 +417,7 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
       'Universidad de Las Palmas de Gran Canaria (ULPGC). (s. f.). Memoria Digital de Canarias (mdC): Portal de patrimonio documental canario. Biblioteca Universitaria de la ULPGC.',
     url: 'https://mdc.ulpgc.es/',
     urlLabel: 'Acceder a mdC · ULPGC',
-    usedInWorkshops: ['Taller 1', 'Taller 2', 'Taller 5', 'Fototeca (FIG. 06, 12)'],
+    usedInWorkshops: ['Taller 3', 'Taller 5', 'Fototeca (FIG. 10, 11)'],
     didacticNote:
       'Repositorio digital abierto de libros, mapas, grabados, prensa histórica y grabaciones sonoras sobre Canarias.',
     studentFriendlyTitle: 'Memoria Digital de Canarias (Universidad de Las Palmas)',
@@ -409,7 +434,7 @@ export const BIBLIOGRAPHY_ENTRIES: BibliographyEntry[] = [
       'Universidad de La Laguna (ULL). (s. f.). Repositorio Institucional de la Universidad de La Laguna (RIULL). Servicio de Biblioteca de la ULL.',
     url: 'https://riull.ull.es/xmlui/',
     urlLabel: 'Acceder a RIULL · ULL',
-    usedInWorkshops: ['Taller 3', 'Taller 6', 'Fototeca (FIG. 07, 08, 14)'],
+    usedInWorkshops: ['Taller 3', 'Taller 5', 'Taller 6', 'Fototeca (FIG. 12, 13)'],
     didacticNote:
       'Repositorio académico de acceso abierto con tesis, estudios geográficos, botánicos, educativos y de patrimonio canario.',
     studentFriendlyTitle: 'Repositorio Científico de la Universidad de La Laguna (RIULL)',

@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Check,
   ChevronLeft,
   ChevronRight,
+  Copy,
   ExternalLink,
   ImageOff,
   Landmark,
@@ -9,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { ACTIVITIES } from '../data/curriculum';
+import { buildApaImageCitation, getThematicAreaLabel } from '../data/scientificArchive';
 import type { ScientificImageRecord } from '../types';
 
 interface ScientificLightboxProps {
@@ -78,9 +81,11 @@ export function ScientificLightbox({
 }: ScientificLightboxProps) {
   const item = items[activeIndex];
   const [imgError, setImgError] = useState(false);
+  const [copiedApa, setCopiedApa] = useState(false);
 
   useEffect(() => {
     setImgError(false);
+    setCopiedApa(false);
   }, [item?.id, item?.imageUrl]);
 
   useEffect(() => {
@@ -105,6 +110,19 @@ export function ScientificLightbox({
       return found ? `Taller 0${found.index}` : id;
     })
     .join(' · ');
+
+  const handleCopyApa = async () => {
+    const citation = buildApaImageCitation(item);
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(citation);
+        setCopiedApa(true);
+        window.setTimeout(() => setCopiedApa(false), 2200);
+      }
+    } catch {
+      setCopiedApa(false);
+    }
+  };
 
   return (
     <div
@@ -272,10 +290,24 @@ export function ScientificLightbox({
                     {item.photographicSource || item.authorCredit || 'Archivo documental abierto'}
                   </dd>
                 </div>
-                {item.collectionName && (
+                <div className="py-2.5 grid grid-cols-3 gap-2">
+                  <dt className="font-mono text-[#57534E]">Área temática</dt>
+                  <dd className="col-span-2 text-[#1C1917]">
+                    {getThematicAreaLabel(item.thematicArea)}
+                  </dd>
+                </div>
+                {(item.archivalFund || item.collectionName) && (
                   <div className="py-2.5 grid grid-cols-3 gap-2">
                     <dt className="font-mono text-[#57534E]">Fondo / Colección</dt>
-                    <dd className="col-span-2 text-[#1C1917]">{item.collectionName}</dd>
+                    <dd className="col-span-2 text-[#1C1917]">
+                      {item.archivalFund || item.collectionName}
+                    </dd>
+                  </div>
+                )}
+                {item.materialTechnique && (
+                  <div className="py-2.5 grid grid-cols-3 gap-2">
+                    <dt className="font-mono text-[#57534E]">Material / Soporte</dt>
+                    <dd className="col-span-2 text-[#1C1917]">{item.materialTechnique}</dd>
                   </div>
                 )}
                 {item.accessionRef && (
@@ -329,7 +361,7 @@ export function ScientificLightbox({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <div className="flex flex-wrap items-center gap-2 pt-2">
                 {item.catalogUrl && (
                   <a
                     href={item.catalogUrl}
@@ -341,14 +373,31 @@ export function ScientificLightbox({
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
+                <button
+                  type="button"
+                  onClick={handleCopyApa}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#1C1917] bg-[#F2ECE2] rounded-lg hover:bg-[#E7DEC9] transition-colors cursor-pointer"
+                >
+                  {copiedApa ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#3D5A45]" />
+                      Cita APA copiada
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 text-[#144E6B]" />
+                      Copiar cita APA
+                    </>
+                  )}
+                </button>
                 {item.wikimediaPageUrl && (
                   <a
                     href={item.wikimediaPageUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#1C1917] bg-[#F2ECE2] rounded-lg hover:bg-[#E7DEC9] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#57534E] border border-[#E2D9C8] bg-white rounded-lg hover:border-[#144E6B] hover:text-[#1C1917] transition-colors"
                   >
-                    Ficha Wikimedia Commons
+                    Wikimedia Commons
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
