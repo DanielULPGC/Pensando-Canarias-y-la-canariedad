@@ -1,0 +1,52 @@
+name: Desplegar en GitHub Pages
+
+# Este flujo aplica en la compilación las adaptaciones que GitHub Pages necesita,
+# de modo que una nueva exportación desde AI Studio no las deshaga:
+#   1. Rutas de imágenes "/src/assets/..." -> "/<repositorio>/src/assets/..."
+#   2. Instalación tolerante al conflicto esbuild/Vite 8 (--legacy-peer-deps)
+#   3. Ruta base del sitio (--base=/<repositorio>/)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      REPO: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Adaptar rutas de imágenes a GitHub Pages
+        run: |
+          grep -rlE "['\"\`]/src/assets/" src | xargs -r sed -i -E "s#(['\"\`])/src/assets/#\1/${REPO}/src/assets/#g"
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+      - name: Compilar
+        run: npx vite build --base=/${REPO}/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
